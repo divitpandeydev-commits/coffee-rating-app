@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Rating Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <h1>Coffee Rating Application</h1>
+    <p class="subtitle">Vote for your favourite coffee. Every vote is saved in the database.</p>
+
+    {% if message %}
+      <p class="success">{{ message }}</p>
+    {% endif %}
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <p class="total">Total votes: <strong>{{ total_votes }}</strong></p>
+
+    <ul class="coffee-list">
+      {% for coffee in coffees %}
+        <li class="coffee">
+          <div class="coffee-info">
+            <h2>{{ coffee.name }}</h2>
+            <p>{{ coffee.description }}</p>
+            <p class="votes">{{ coffee.votes }} vote{{ "s" if coffee.votes != 1 else "" }}</p>
+          </div>
+          <form action="{{ url_for('vote') }}" method="post">
+            <input type="hidden" name="coffee_id" value="{{ coffee.id }}">
+            <button type="submit">Vote</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
